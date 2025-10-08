@@ -1,0 +1,50 @@
+# Oil extraction rates for different seeds (%)
+extraction_rates = {
+    "sunflower": 35,
+    "mustard": 33,
+    "groundnut": 40,
+    "soybean": 18,
+    "coconut": 62
+}
+
+# Price of oil per liter (in currency units)
+oil_prices = {
+    "sunflower": 130,
+    "mustard": 120,
+    "groundnut": 150,
+    "soybean": 110,
+    "coconut": 160
+}
+
+# Inputs
+seed = input("Enter seed type (sunflower/mustard/groundnut/soybean/coconut): ").lower()
+quantity = float(input("Enter seed quantity (kg): "))
+seed_cost_per_kg = float(input("Enter cost per kg of seed: "))
+labor_cost = float(input("Enter estimated labor cost: "))
+
+# Check if seed is supported
+if seed not in extraction_rates:
+    print("❌ Unsupported seed type.")
+    exit()
+
+# Calculations
+extraction_rate = extraction_rates[seed]
+oil_output_liters = (quantity * extraction_rate) / 100
+oil_price = oil_prices[seed]
+
+oil_cake_kg = quantity - (oil_output_liters * 0.92)  # assuming 1L oil = ~0.92kg
+total_seed_cost = quantity * seed_cost_per_kg
+total_revenue = oil_output_liters * oil_price
+total_cost = total_seed_cost + labor_cost
+profit = total_revenue - total_cost
+
+# Results
+print("\n--- Oil Mill Production Estimate ---")
+print(f"Seed type: {seed.capitalize()}")
+print(f"Oil expected: {oil_output_liters:.2f} liters")
+print(f"Oil cake (byproduct): {oil_cake_kg:.2f} kg")
+print(f"Total seed cost: ₹{total_seed_cost:.2f}")
+print(f"Labor cost: ₹{labor_cost:.2f}")
+print(f"Total cost: ₹{total_cost:.2f}")
+print(f"Estimated revenue: ₹{total_revenue:.2f}")
+print(f"Estimated profit: ₹{profit:.2f}")
